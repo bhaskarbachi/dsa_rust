@@ -1,7 +1,9 @@
-use dsa_rust::selection_sort;
+use dsa_rust::linter;
 fn main() {
-    let arr = vec![7, 5, 2, 46, 49, 2, 1];
-    println!("before sorting: {arr:?}");
-    let arr = selection_sort::selection_sort(arr);
-    println!("after sorting: {arr:?}");
+    let code1 = "( var x = { y: [1, 2, 3] } )";
+    let r = linter::bracket(code1);
+    println!("{r:?}");
+    let code2 = "( var x = { y: [1, 2, 3] } )";
+    let r = linter::bracket(code2);
+    println!("{r:?}");
 }
