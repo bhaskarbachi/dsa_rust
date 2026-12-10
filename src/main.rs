@@ -1,9 +1,7 @@
-use dsa_rust::duplicate;
+use dsa_rust::insertion_sort;
 fn main() {
     let arr = vec![7, 2, 4, 3, 1, 1, 5, 6];
-    if duplicate::has_duplicate(&arr) {
-        println!("duplicate values present in arr: {arr:?}");
-    } else {
-        println!("no duplicated values present in arr: {arr:?}");
-    }
+    println!("before sorting: {arr:?}");
+    let arr = insertion_sort::insertion_sort(arr);
+    println!("after sorted: {arr:?}");
 }
