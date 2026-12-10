@@ -1,10 +1,7 @@
-use dsa_rust::binaryserach::binary_serach;
+use dsa_rust::bubble_sort;
 fn main() {
-    let arr = vec![1, 2, 3, 4, 5, 6, 7];
-    let index = binary_serach(&arr, 10);
-    let Some(index) = index else {
-        println!("Value not found");
-        return;
-    };
-    println!("value found at: {index}");
+    let arr = vec![7, 2, 4, 3, 1, 5, 6];
+    println!("before sorting: {arr:?}");
+    let arr = bubble_sort::bubble_sort(arr);
+    println!("sorted: {arr:?}");
 }
