@@ -1,9 +1,7 @@
-use dsa_rust::intersection;
+use dsa_rust::selection_sort;
 fn main() {
-    let arr1 = vec![1, 2, 3, 4];
-    let arr2 = vec![1, 2, 4, 5];
-    println!(
-        "intersectin of {arr1:?} and {arr2:?} is: {:?}",
-        intersection::intersection(&arr1, &arr2)
-    );
+    let arr = vec![7, 5, 2, 46, 49, 2, 1];
+    println!("before sorting: {arr:?}");
+    let arr = selection_sort::selection_sort(arr);
+    println!("after sorting: {arr:?}");
 }

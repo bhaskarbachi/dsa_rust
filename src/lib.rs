@@ -3,3 +3,4 @@ pub mod bubble_sort;
 pub mod duplicate;
 pub mod insertion_sort;
 pub mod intersection;
+pub mod selection_sort;
