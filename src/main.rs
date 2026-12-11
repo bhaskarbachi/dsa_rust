@@ -1,9 +1,8 @@
-use dsa_rust::linter;
+use dsa_rust::printer::Printer;
 fn main() {
-    let code1 = "( var x = { y: [1, 2, 3] } )";
-    let r = linter::bracket(code1);
-    println!("{r:?}");
-    let code2 = "( var x = { y: [1, 2, 3] } )";
-    let r = linter::bracket(code2);
-    println!("{r:?}");
+    let mut pr = Printer::new();
+    pr.add("taks 1".into());
+    pr.add("task 2".to_string());
+    pr.add("task 3".to_owned());
+    pr.run();
 }
