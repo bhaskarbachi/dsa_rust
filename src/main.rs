@@ -1,8 +1,6 @@
-use dsa_rust::printer::Printer;
+use dsa_rust::recursion;
 fn main() {
-    let mut pr = Printer::new();
-    pr.add("taks 1".into());
-    pr.add("task 2".to_string());
-    pr.add("task 3".to_owned());
-    pr.run();
+    let mut a = vec![1, 2, 3, 4];
+    recursion::double_v2(&mut a);
+    println!("{a:?}");
 }

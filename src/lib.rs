@@ -5,4 +5,5 @@ pub mod insertion_sort;
 pub mod intersection;
 pub mod linter;
 pub mod printer;
+pub mod recursion;
 pub mod selection_sort;
