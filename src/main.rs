@@ -1,6 +1,7 @@
-use dsa_rust::recursion;
+use std::collections::HashMap;
+
+use dsa_rust::dynamic;
 fn main() {
-    let mut a = vec![1, 2, 3, 4];
-    recursion::double_v2(&mut a);
-    println!("{a:?}");
+    println!("{}", dynamic::fib(7, &mut HashMap::new()));
+    println!("{}", dynamic::fib_2(7));
 }
