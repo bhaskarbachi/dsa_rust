@@ -1,10 +1,12 @@
 pub mod binary_serach;
 pub mod bubble_sort;
 pub mod duplicate;
+pub mod dynamic;
 pub mod insertion_sort;
 pub mod intersection;
 pub mod linter;
 pub mod printer;
+pub mod quick_select;
+pub mod quick_sort;
 pub mod recursion;
 pub mod selection_sort;
-pub mod dynamic;
