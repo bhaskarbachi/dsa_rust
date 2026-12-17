@@ -1,0 +1,5 @@
+basic building blocks:
+	how we store data (data structure)
+	how we traverse data (loops and recursions (until condition, start and end range) and avoid unessary traversals)
+		how we store state when tranversing(temp var, pointers, sliding window, hashmap)
+	how do we store result (swap , in new var(more memory))
