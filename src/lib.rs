@@ -4,6 +4,7 @@ pub mod duplicate;
 pub mod dynamic;
 pub mod insertion_sort;
 pub mod intersection;
+pub mod linked_list;
 pub mod linter;
 pub mod printer;
 pub mod quick_select;
