@@ -1,15 +1,12 @@
-use dsa_rust::heap::Heap;
+use dsa_rust::tries::Trie;
 
 fn main() {
-    let mut mh = Heap::new();
+    let mut trie = Trie::new();
+    for w in ["car", "card", "care", "cat", "dog"] {
+        trie.insert(w);
+    }
 
-    mh.insert(5);
-    println!("{:?}", mh);
-    mh.insert(41);
-    mh.insert(8);
-    println!("{:?}", mh);
-
-    println!("{:?}", mh.peek());
-    println!("{:?}", mh.pop());
-    println!("{:?}", mh);
+    println!("{:?}", trie.auto_complete("car")); // ["car", "card", "care"]
+    println!("{:?}", trie.auto_complete("ca")); // ["car", "card", "care", "cat"]
+    println!("{:?}", trie.auto_complete("x")); // []
 }
