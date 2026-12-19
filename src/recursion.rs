@@ -40,18 +40,10 @@ pub fn count_x(s: &str) -> usize {
     if s.is_empty() {
         return 0;
     }
-    if s.len() == 1 {
-        if s.chars().next() == Some('x') {
-            return 1;
-        } else {
-            return 0;
-        }
-    }
-
-    if s.chars().next() == Some('x') {
-        return 1 + count_x(&s[1..]);
+    if let Some(rest) = s.strip_prefix('x') {
+        1 + count_x(rest)
     } else {
-        return 0 + count_x(&s[1..]);
+        count_x(&s[1..])
     }
 }
 
@@ -60,14 +52,14 @@ pub fn count_x_v2(s: &str) -> usize {
     match s.chars().next() {
         None => 0,
         Some('x') => 1 + count_x_v2(&s[1..]),
-        Some(_) => 0 + count_x_v2(&s[1..]),
+        Some(_) => count_x_v2(&s[1..]),
     }
 }
 
 /// double_v2 is same double but with pattern matching.
 pub fn double_v2(arr: &mut [i64]) {
     match arr.iter_mut().next() {
-        None => return,
+        None => (),
         Some(val) => {
             *val *= 2;
             double_v2(&mut arr[1..]);

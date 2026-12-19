@@ -23,3 +23,9 @@ impl Printer {
         }
     }
 }
+
+impl Default for Printer {
+    fn default() -> Self {
+        Self::new()
+    }
+}

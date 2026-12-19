@@ -42,10 +42,7 @@ impl<T> LinkedList<T> {
 
     /// append element at end of list
     pub fn append(&mut self, data: T) {
-        let new_node = Some(Box::new(Node {
-            data: data,
-            next: None,
-        }));
+        let new_node = Some(Box::new(Node { data, next: None }));
 
         let mut curr = &mut self.head;
         while let Some(node) = curr {
@@ -121,5 +118,11 @@ impl<T: PartialEq> LinkedList<T> {
             i += 1;
         }
         Err(LinkedListError::ValueNotPresent)
+    }
+}
+
+impl<T> Default for LinkedList<T> {
+    fn default() -> Self {
+        Self::new()
     }
 }

@@ -30,5 +30,5 @@ pub fn fib_2(n: i64) -> i64 {
         // a + b
         b = temp + a;
     }
-    return b;
+    b
 }
