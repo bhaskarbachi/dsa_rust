@@ -1,4 +1,5 @@
 pub mod binary_serach;
+pub mod bs_tree;
 pub mod bubble_sort;
 pub mod duplicate;
 pub mod dynamic;

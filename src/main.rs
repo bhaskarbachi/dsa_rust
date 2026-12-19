@@ -1,14 +1,19 @@
-use std::vec;
-
-use dsa_rust::quick_select;
-use dsa_rust::quick_sort;
+use dsa_rust::bs_tree::BSTree;
 
 fn main() {
-    let mut arr = vec![22, 7, 3, 3, 64, 152, 2];
-    let len = arr.len();
-    quick_sort::quick_sort(&mut arr, 0, len - 1);
-    println!("{arr:?}");
+    let mut bt = BSTree::new();
+    bt.insert(5);
+    println!("{}", bt.insert(5));
+    println!("{:?}", bt.find(&5));
 
-    let mut arr2 = vec![22, 7, 3, 3, 64, 152, 2];
-    println!("{}", quick_select::quick_select(&mut arr2, 2, 0, len - 1));
+    bt.insert(1);
+    bt.insert(4);
+    bt.insert(77);
+    bt.insert(55);
+
+    println!("{}", bt);
+    println!();
+    for i in bt.iter() {
+        println!("{i}");
+    }
 }
