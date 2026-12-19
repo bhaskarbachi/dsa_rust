@@ -3,6 +3,7 @@ pub mod bs_tree;
 pub mod bubble_sort;
 pub mod duplicate;
 pub mod dynamic;
+pub mod heap;
 pub mod insertion_sort;
 pub mod intersection;
 pub mod linked_list;

@@ -1,19 +1,15 @@
-use dsa_rust::bs_tree::BSTree;
+use dsa_rust::heap::Heap;
 
 fn main() {
-    let mut bt = BSTree::new();
-    bt.insert(5);
-    println!("{}", bt.insert(5));
-    println!("{:?}", bt.find(&5));
+    let mut mh = Heap::new();
 
-    bt.insert(1);
-    bt.insert(4);
-    bt.insert(77);
-    bt.insert(55);
+    mh.insert(5);
+    println!("{:?}", mh);
+    mh.insert(41);
+    mh.insert(8);
+    println!("{:?}", mh);
 
-    println!("{}", bt);
-    println!();
-    for i in bt.iter() {
-        println!("{i}");
-    }
+    println!("{:?}", mh.peek());
+    println!("{:?}", mh.pop());
+    println!("{:?}", mh);
 }
