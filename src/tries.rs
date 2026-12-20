@@ -18,7 +18,7 @@ impl Trie {
 
     /// find is given word present in Trie.
     pub fn search(&self, word: &str) -> bool {
-        self.find(word).map_or(false, |n| n.is_end)
+        self.find(word).is_some_and(|n| n.is_end)
     }
 
     /// find s last char node, if not returns None.
