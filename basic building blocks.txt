@@ -1,1 +1,3 @@
-what is objective: what is objective for crate, what is objective for function or even what objective for single line of code.
+what is objective: what is objective of solution(code) or problem.
+solve or understand simple version of problem/s or solution/s
+
