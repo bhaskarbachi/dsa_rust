@@ -72,7 +72,7 @@ impl<T> WeightedGraph<T> {
         self.add_edge(to, from, weight)
     }
 
-    /// Dijkstra's algorithm from `start`.
+    /// Dijkstra's algorithm from `start`: find distance from start to all other vertices in graph.
     /// Returns (distances, predecessors), both indexed by vertex id:
     ///  - dist[v] = Some(shortest distance) or None if unreachable
     ///  - prev[v] = vertex we came from on the shortest path to v
@@ -94,7 +94,7 @@ impl<T> WeightedGraph<T> {
         // smallest distance first. Tuples compare by distance, then id.
         let mut heap = BinaryHeap::new();
 
-        //stores distance and city id(heap sorts basedon distance)
+        //stores distance from start and city id(heap sorts basedon distance)
         heap.push(Reverse((0, start)));
 
         while let Some(Reverse((d, id))) = heap.pop() {
@@ -108,11 +108,13 @@ impl<T> WeightedGraph<T> {
 
             //iterate over adjacent nodes
             for (&next, &weight) in self.vertices[id].adjacent_vertices.iter() {
+                // find distance from start
                 let Some(new_dist) = d.checked_add(weight) else {
                     continue;
                 };
-                // is this route to `next` better than the best known?
+                // is this new route or better than the already known?
                 if dist[next].is_none_or(|best| new_dist < best) {
+                    //store new distance and where it comes from
                     dist[next] = Some(new_dist);
                     prev[next] = Some(id);
                     heap.push(Reverse((new_dist, next)));
