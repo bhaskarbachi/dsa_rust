@@ -15,3 +15,4 @@ pub mod quick_sort;
 pub mod recursion;
 pub mod selection_sort;
 pub mod tries;
+pub mod weighted_graph;
